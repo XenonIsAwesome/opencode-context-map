@@ -224,6 +224,27 @@ describe("refresh and failures", () => {
     expect(await p.frame()).toContain("▸■ Unattributed")
     expect(await p.press("return")).toContain("‹ Back Unattributed")
   })
+  test("a refresh leaves the scroll position where the user put it", async () => {
+    const p = await mount({ height: 20 })
+    await p.frame()
+    for (let i = 0; i < 12; i++) await p.press("down")
+    const before = await p.frame()
+    p.respond(structuredClone(recorded.shell!))
+    expect(await p.press("r")).toBe(before)
+  })
+  test("a refresh that re-sorts items keeps the same item selected", async () => {
+    const files = (items: { id: string; label: string; tokens: number }[]) =>
+      usage({ buckets: [{ id: "files", tokens: 900, count: items.length, items }] })
+    const two = [{ id: "a", label: "a.txt", tokens: 500 }, { id: "b", label: "b.txt", tokens: 100 }]
+    const p = await mount({ data: files(two) })
+    await p.frame()
+    await p.press("return")
+    expect(await p.press("down")).toContain("▸ b.txt")
+    p.respond(files([...two, { id: "c", label: "c.txt", tokens: 300 }]))
+    const text = await p.press("r")
+    expect(text).toContain("c.txt")
+    expect(text).toContain("▸ b.txt")
+  })
   test("server without the endpoint", async () => {
     const p = await mount({ fail: { name: "ClientError", reason: "UnsupportedContentType" } })
     expect((await p.frame()).replace(/\s+/g, " ")).toContain("This OpenCode server has no context usage API. Version 2.5.1 or later is needed.")

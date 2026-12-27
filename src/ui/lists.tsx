@@ -58,12 +58,12 @@ export interface ItemRow {
   detail?: string
 }
 
-export function ItemLine(props: { theme: ResolvedTheme; index: number; item: ItemRow; width: number; selected: boolean; onPress: () => void }) {
+export function ItemLine(props: { theme: ResolvedTheme; id: string; item: ItemRow; width: number; selected: boolean; onPress: () => void }) {
   const room = () => props.width - 2 - 13
   const label = () => truncateLabel(props.item.label, room())
   return (
     <box flexShrink={0}>
-      <Line theme={props.theme} id={`ocm-item-${props.index}`} selected={props.selected} onPress={props.onPress}>
+      <Line theme={props.theme} id={`ocm-item-${props.id}`} selected={props.selected} onPress={props.onPress}>
         <span>{props.selected ? "▸ " : "  "}</span>
         <span>{padEnd(label(), room())}</span>
         <span>{padStart(props.item.tokens, 7)}</span>

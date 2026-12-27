@@ -91,12 +91,22 @@ export function ContextPanel(props: PanelProps) {
     listRows().find((row) => row.id === id) ?? shown()?.blocks.find((row) => row.id === id)
   const current = () => rowByID(frame().id)
   const items = createMemo(() => [...(current()?.bucket?.items ?? [])].sort((a, b) => b.tokens - a.tokens))
+  // Items are selected by identity, so the selection stays on one when a refresh re-sorts them.
+  const itemKeys = createMemo(() => {
+    const seen = new Map<string, number>()
+    return items().map((item) => {
+      const id = item.id || item.label
+      const n = seen.get(id) ?? 0
+      seen.set(id, n + 1)
+      return n ? `${id}#${n}` : id
+    })
+  })
 
   /** What the keyboard can select in the current view, top to bottom. */
   const targets = createMemo(() => {
     if (!shown()) return []
     if (frame().id === OTHER) return otherRows().map((row) => row.id)
-    if (frame().id !== ROOT) return items().map((_, i) => String(i))
+    if (frame().id !== ROOT) return itemKeys()
     return [...(otherRows().length ? [OTHER] : []), STRIP, ...listRows().map((row) => row.id)]
   })
   const selected = createMemo(() => {
@@ -180,7 +190,9 @@ export function ContextPanel(props: PanelProps) {
     if (scroll && !scroll.isDestroyed) view.saveScroll(scroll.scrollTop)
   })
   // A first response arriving late must not lose a remembered position.
-  createEffect(on(() => !!model(), (ready) => ready && restoreScroll(), { defer: true }))
+  // Memoized: `on` reruns whenever its source is recomputed, and every refresh recomputes the model.
+  const ready = createMemo(() => !!model())
+  createEffect(on(ready, (value) => value && restoreScroll(), { defer: true }))
 
   const error = () => feed().error
   const hint = () => {
@@ -296,16 +308,16 @@ export function ContextPanel(props: PanelProps) {
               </text>
             </Show>
             <box marginTop={1} flexShrink={0}>
-              <For each={items().map((_, i) => i)}>
-                {(i) => (
-                  <Show when={items()[i]}>
+              <For each={itemKeys()}>
+                {(key) => (
+                  <Show when={items()[itemKeys().indexOf(key)]}>
                     {(item) => (
                       <ItemLine
                         theme={theme()}
-                        index={i}
+                        id={key}
                         width={width()}
-                        selected={selected() === String(i)}
-                        onPress={() => view.select(String(i))}
+                        selected={selected() === key}
+                        onPress={() => view.select(key)}
                         item={{
                           label: item().label || item().id,
                           tokens: fmtTok(item().tokens),
