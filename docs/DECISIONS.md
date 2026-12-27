@@ -51,6 +51,10 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
 - **Release dry run** (added on request): a `v<version>-test` tag runs the release workflow without publishing.
   The suffix is in the tag only, so `package.json` never holds a test version that could be published by mistake.
 
+- **npm publishing is off for now** (requested after the spec was written, which asks for publishing on a tag).
+  A release attaches the npm tarball and the offline bundle to the GitHub release. The publish step runs only
+  when the repository variable `NPM_PUBLISH` is `true`.
+
 ## Testing
 
 - Parity tests run a vendored, unchanged copy of the desktop's `analyze.js` (`test/desktop/`) on recorded and

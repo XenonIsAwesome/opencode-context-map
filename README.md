@@ -19,6 +19,10 @@ server plugin, and works when OpenCode is attached to a remote server.
 
 ### From npm
 
+The package is not on npm yet. Each [release](https://github.com/XenonIsAwesome/opencode-context-map/releases)
+has its tarball (`opencode-context-map-<version>.tgz`); until it is published, use the offline install below.
+Once it is:
+
 ```json
 {
   "plugins": ["opencode-context-map"]
@@ -108,8 +112,11 @@ The specification is in [docs/SPEC.md](docs/SPEC.md), choices made while buildin
 
 ## Releasing
 
-Set the version in `package.json`, add the `NPM_TOKEN` repository secret, and push a matching `v*` tag
-(`v0.1.0` for version 0.1.0). This publishes to npm.
+Set the version in `package.json` and push a matching `v*` tag (`v0.1.0` for version 0.1.0). This makes a
+GitHub release with the npm tarball and the offline bundle attached.
+
+Publishing to npm is off. To turn it on, add the `NPM_TOKEN` repository secret and set the repository variable
+`NPM_PUBLISH` to `true`; the next release is then published too.
 
 To rehearse first, push the tag with `-test` appended (`v0.1.0-test`, `-test2`, ...). It runs the same checks,
 tests and packaging, then `npm publish --dry-run`: nothing is published, no GitHub release is made, and the

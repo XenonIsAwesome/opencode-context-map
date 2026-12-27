@@ -1,6 +1,7 @@
 name: Release
 
-# A tag "v<version>" releases. A tag "v<version>-test" (or -test2, ...) is a dry run: the same checks, tests
+# A tag "v<version>" makes a GitHub release with the npm tarball and the offline bundle. It publishes to npm
+# only if the repository variable NPM_PUBLISH is "true". A tag "v<version>-test" (or -test2, ...) is a dry run: the same checks, tests
 # and packaging, but nothing is published and no GitHub release is made.
 
 on:
@@ -58,7 +59,7 @@ jobs:
             dist-offline/*.tar.gz
             opencode-context-map-*.tgz
       - name: Publish
-        if: needs.version.outputs.dry_run == 'false'
+        if: needs.version.outputs.dry_run == 'false' && vars.NPM_PUBLISH == 'true'
         run: npm publish ./opencode-context-map-*.tgz --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
