@@ -1,0 +1,63 @@
+{
+  "name": "opencode-context-map",
+  "version": "0.1.0",
+  "description": "OpenCode TUI plugin: what fills the session's context window, as a block map in a side panel.",
+  "license": "MIT",
+  "author": "Xenon",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XenonIsAwesome/opencode-context-map.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "context"
+  ],
+  "exports": {
+    "./tui": "./dist/tui.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "opencode": ">=2.5.1"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "lint": "biome lint src scripts e2e/run.ts e2e/mock-llm.mjs e2e/mcp-server.mjs e2e/registry.mjs test/*.ts test/*.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test test",
+    "e2e": "bun e2e/run.ts",
+    "prepack": "bun scripts/build.ts"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@opencode/client": "^2.5.1",
+    "@opencode/plugin": "^2.5.1",
+    "@opencode/theme": "^2.5.1",
+    "@opentui/core": "^0.9.18",
+    "@opentui/solid": "^0.9.18",
+    "@types/bun": "^1.5.0",
+    "solid-js": "^1.9.17",
+    "typescript": "^7.1.2"
+  }
+}

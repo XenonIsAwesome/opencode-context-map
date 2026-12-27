@@ -1,0 +1,288 @@
+{
+ "sessionID": "ses_fixture",
+ "throughSeq": 21,
+ "compacted": false,
+ "compactionCount": 0,
+ "estimatedTotal": 4351,
+ "window": {
+  "measured": 8930,
+  "limit": 0,
+  "lastOutput": 236,
+  "lastReasoning": 0,
+  "model": {
+   "id": "mock-model",
+   "providerID": "mock",
+   "variant": "default"
+  }
+ },
+ "cache": {
+  "last": {
+   "input": 3572,
+   "cacheRead": 5358,
+   "cacheWrite": 0
+  },
+  "session": {
+   "input": 11069,
+   "cacheRead": 5358,
+   "cacheWrite": 0
+  },
+  "misses": 0
+ },
+ "media": {
+  "count": 0,
+  "bytes": 0
+ },
+ "prompt": {
+  "source": "estimated",
+  "system": [
+   {
+    "label": "Base harness prompt",
+    "source": "core/system",
+    "chars": 1068,
+    "tokens": 267
+   },
+   {
+    "label": "Model identity",
+    "source": "plugin/identity",
+    "chars": 74,
+    "tokens": 19
+   },
+   {
+    "label": "codemode",
+    "source": "core/codemode",
+    "chars": 8074,
+    "tokens": 2307
+   },
+   {
+    "label": "date",
+    "source": "core/date",
+    "chars": 15,
+    "tokens": 4
+   },
+   {
+    "label": "environment",
+    "source": "core/environment",
+    "chars": 209,
+    "tokens": 52
+   },
+   {
+    "label": "/fixture/home/.config/opencode/AGENTS.md",
+    "source": "core/instructions",
+    "chars": 122,
+    "tokens": 31
+   },
+   {
+    "label": "/fixture/proj/AGENTS.md",
+    "source": "core/instructions",
+    "chars": 116,
+    "tokens": 29
+   },
+   {
+    "label": "skill-guidance",
+    "source": "core/skill-guidance",
+    "chars": 807,
+    "tokens": 202
+   },
+   {
+    "label": "temp-dir",
+    "source": "core/temp-dir",
+    "chars": 13,
+    "tokens": 3
+   }
+  ],
+  "tools": []
+ },
+ "buckets": [
+  {
+   "id": "cm_catalog",
+   "tokens": 2307,
+   "count": 1,
+   "items": [
+    {
+     "id": "sys:2:core/codemode",
+     "label": "codemode",
+     "tokens": 2307,
+     "chars": 8074,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/codemode"
+     }
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "tokens": 1433,
+   "count": 1,
+   "items": [
+    {
+     "id": "msg_2b91da13d0016esqa7TX6YySgi:call_2",
+     "label": "big.txt",
+     "tokens": 1433,
+     "chars": 4336,
+     "ref": {
+      "kind": "part",
+      "messageID": "msg_2b91da13d0016esqa7TX6YySgi",
+      "partID": "call_2",
+      "toolName": "read"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baseline",
+   "tokens": 345,
+   "count": 5,
+   "items": [
+    {
+     "id": "sys:0:core/system",
+     "label": "Base harness prompt",
+     "tokens": 267,
+     "chars": 1068,
+     "ref": {
+      "kind": "system",
+      "source": "core/system"
+     }
+    },
+    {
+     "id": "sys:4:core/environment",
+     "label": "environment",
+     "tokens": 52,
+     "chars": 209,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/environment"
+     }
+    },
+    {
+     "id": "sys:1:plugin/identity",
+     "label": "Model identity",
+     "tokens": 19,
+     "chars": 74,
+     "ref": {
+      "kind": "system",
+      "source": "plugin/identity"
+     }
+    },
+    {
+     "id": "sys:3:core/date",
+     "label": "date",
+     "tokens": 4,
+     "chars": 15,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/date"
+     }
+    },
+    {
+     "id": "sys:8:core/temp-dir",
+     "label": "temp-dir",
+     "tokens": 3,
+     "chars": 13,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/temp-dir"
+     }
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "tokens": 202,
+   "count": 1,
+   "items": [
+    {
+     "id": "sys:7:core/skill-guidance",
+     "label": "skill-guidance",
+     "tokens": 202,
+     "chars": 807,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/skill-guidance"
+     }
+    }
+   ]
+  },
+  {
+   "id": "agents_global",
+   "tokens": 31,
+   "count": 1,
+   "items": [
+    {
+     "id": "sys:5:core/instructions",
+     "label": "/fixture/home/.config/opencode/AGENTS.md",
+     "tokens": 31,
+     "chars": 122,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/instructions",
+      "name": "/fixture/home/.config/opencode/AGENTS.md"
+     }
+    }
+   ]
+  },
+  {
+   "id": "agents_local",
+   "tokens": 29,
+   "count": 1,
+   "items": [
+    {
+     "id": "sys:6:core/instructions",
+     "label": "/fixture/proj/AGENTS.md",
+     "tokens": 29,
+     "chars": 116,
+     "ref": {
+      "kind": "instruction",
+      "source": "core/instructions",
+      "name": "/fixture/proj/AGENTS.md"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chat",
+   "tokens": 4,
+   "count": 1,
+   "items": [
+    {
+     "id": "item:1",
+     "label": "hello tool:read",
+     "tokens": 4,
+     "chars": 15,
+     "ref": {
+      "kind": "message",
+      "messageID": "msg_2b91d9f56001VBebqLH55OziTk"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "seq": 7,
+   "messageID": "msg_2b91da13d0016esqa7TX6YySgi",
+   "prompt": 7497,
+   "input": 7497,
+   "output": 30,
+   "reasoning": 0,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "delta": 7497,
+   "primary": "chat",
+   "label": "hello tool:read"
+  },
+  {
+   "seq": 15,
+   "messageID": "msg_2b91da18a001a1ts7lM4Uu0soD",
+   "prompt": 8930,
+   "input": 3572,
+   "output": 236,
+   "reasoning": 0,
+   "cacheRead": 5358,
+   "cacheWrite": 0,
+   "delta": 1433,
+   "primary": "files",
+   "label": "big.txt"
+  }
+ ]
+}

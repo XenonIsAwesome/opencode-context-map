@@ -1,0 +1,50 @@
+# Decisions
+
+Choices made while implementing [SPEC.md](SPEC.md), mostly where it left room. Behaviour was checked on real
+OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
+
+## Behaviour of the host that shaped the design
+
+- **The host drops a panel when you leave its session** (for example `/new` goes through the home screen), so
+  "open it in the new session too" (R37) cannot rely on `ui.panel.current()`. The plugin remembers that you want
+  the panel; only closing it while staying on its session forgets that.
+- **A panel takes focus when it mounts.** When the panel follows a session switch and you were typing in the
+  prompt, the plugin hands focus back (`pane.focus.left`).
+- **2.5.1 reports `window.limit: 0`** on a fresh server, so the model-catalog fallback (R12) is used in practice.
+
+## Numbers
+
+- **Strip captions** show each step's prompt size for the first and last step, as the desktop does, also in
+  Added mode (where the columns show what each step added). The peak in Added mode ignores the first step.
+  Cache mode shows percentages.
+- **The header bar** is empty when the estimates cannot be reconciled with the measured size, as on the desktop.
+- **A server without the endpoint** is recognised by a route that answers without JSON (404) or with 501. The
+  client hides the status of non-JSON replies, so once data has been shown, such a reply counts as an ordinary
+  error (the last data is kept, marked stale).
+
+## Layout and colour
+
+- **List fallback** thresholds stay as specified: 36 columns, 8 map rows. The map gets the terminal height minus
+  16 rows, at most 16, so it appears from 24 rows.
+- **Block separation** uses the first column (`▏`) and last row (`▁`) of a block in the background colour, so
+  blocks still fill the map exactly.
+- **Colours**: themes offer about five categorical hues for fifteen categories, so a category is a hue plus one
+  of three shades, fixed by its position in a list. Unattributed uses the faint text colour, unknown ids the muted
+  one.
+- **The strip is three rows tall**, for finer height steps than a single row of `▁`…`█`.
+
+## Packaging
+
+- The published package ships the compiled `dist/tui.js`; the offline bundle is that same file with a minimal
+  `package.json` and the license.
+- The OpenTUI and Solid peer dependencies are marked optional, so installing does not fetch what OpenCode
+  already provides.
+- `.npmrc` sets `legacy-peer-deps` for development only, because `@opencode/plugin` lists GUI peers this
+  project does not need.
+
+## Testing
+
+- Parity tests run a vendored, unchanged copy of the desktop's `analyze.js` (`test/desktop/`) on recorded and
+  constructed responses.
+- The npm install is tested through a one-package local registry serving the `npm pack` output, so
+  `"plugins": ["opencode-context-map"]` is exercised before anything is published.
