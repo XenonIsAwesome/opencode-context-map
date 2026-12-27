@@ -17,7 +17,9 @@ Open it with `/context`, or **Context breakdown** in the command palette.
 This is a TUI-only plugin. It goes in the terminal client's `cli.json` (`~/.config/opencode/cli.json`), needs no
 server plugin, and works when OpenCode is attached to a remote server.
 
-The plugin is not on npm. Install it from a release; this also works on air-gapped machines.
+The plugin is not on npm. Install it from a release, with either file; both work on air-gapped machines.
+
+### Offline bundle
 
 1. Download `opencode-context-map-offline-<version>.tar.gz` from the
    [releases](https://github.com/XenonIsAwesome/opencode-context-map/releases) and copy it to the machine.
@@ -35,6 +37,22 @@ The plugin is not on npm. Install it from a release; this also works on air-gapp
      "plugins": ["/home/you/.config/opencode/vendor/opencode-context-map"]
    }
    ```
+
+### npm tarball
+
+The release also has `opencode-context-map-<version>.tgz`, the package as npm would publish it. It unpacks to a
+folder named `package`; point `cli.json` at that folder by path:
+
+```sh
+mkdir -p ~/.config/opencode/vendor/context-map
+tar -xzf opencode-context-map-<version>.tgz -C ~/.config/opencode/vendor/context-map
+```
+
+```json
+{
+  "plugins": ["/home/you/.config/opencode/vendor/context-map/package"]
+}
+```
 
 At runtime the plugin talks only to the OpenCode server it is attached to: no downloads, telemetry or update checks.
 
@@ -65,7 +83,8 @@ show it full screen.
 The block map is hidden, leaving the lists with their coloured squares, when the panel is narrower than
 **36 columns** or the terminal is shorter than **24 rows** (fewer than 8 rows would be left for the map).
 
-To bind a key to the command, use OpenCode's keybinds in `cli.json`; the command id is `context-map.open`.
+The command cannot be given its own key: OpenCode's `keybinds` in `cli.json` cover only its built-in commands,
+not plugin commands. Use `/context` or the command palette.
 
 Another plugin that registers `/context` will conflict with this one.
 

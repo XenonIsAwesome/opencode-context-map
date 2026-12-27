@@ -55,6 +55,11 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
 - **The release workflow runs no tests, and CI does not run on pushes** (both requested; the spec asks for tests
   on a tag). CI runs on pull requests, weekly, and by hand.
 
+- **No configurable key for `/context`.** The spec expects OpenCode's normal command keybinds to cover it, but
+  the host builds key bindings only from its own command ids (`packages/tui/src/config/keybind.ts`), so a
+  plugin command id in `keybinds` has no effect (checked on 2.5.1 and 2.6.7). A key option of the plugin's own
+  would be plugin configuration, which the spec rules out for v1.
+
 ## Testing
 
 - Parity tests run a vendored, unchanged copy of the desktop's `analyze.js` (`test/desktop/`) on recorded and
