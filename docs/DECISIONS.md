@@ -52,6 +52,8 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
   tarball and the offline bundle to the GitHub release, and the package is installed from there.
 - **Pre-releases** (added on request): `v<version>-test` and `v<version>-rc` tags, optionally numbered, make a
   GitHub pre-release. `package.json` keeps the plain version.
+- **The release workflow runs no tests, and CI does not run on pushes** (both requested; the spec asks for tests
+  on a tag). CI runs on pull requests, weekly, and by hand.
 
 ## Testing
 

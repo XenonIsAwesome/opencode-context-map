@@ -26,12 +26,8 @@ jobs:
             echo "tag $GITHUB_REF_NAME does not match version $version"; exit 1
           fi
 
-  test:
-    needs: version
-    uses: ./.github/workflows/ci.yml
-
   release:
-    needs: [version, test]
+    needs: version
     runs-on: ubuntu-latest
     permissions:
       contents: write
