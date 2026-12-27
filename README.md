@@ -108,7 +108,12 @@ The specification is in [docs/SPEC.md](docs/SPEC.md), choices made while buildin
 
 ## Releasing
 
-Set the version in `package.json`, add the `NPM_TOKEN` repository secret, and push a matching `v*` tag.
+Set the version in `package.json`, add the `NPM_TOKEN` repository secret, and push a matching `v*` tag
+(`v0.1.0` for version 0.1.0). This publishes to npm.
+
+To rehearse first, push the tag with `-test` appended (`v0.1.0-test`, `-test2`, ...). It runs the same checks,
+tests and packaging, then `npm publish --dry-run`: nothing is published, no GitHub release is made, and the
+files are attached to the workflow run. No secret is needed. It does not check that `NPM_TOKEN` works.
 
 ## License
 

@@ -48,6 +48,9 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
 - `.npmrc` sets `legacy-peer-deps` for development only, because `@opencode/plugin` lists GUI peers this
   project does not need.
 
+- **Release dry run** (added on request): a `v<version>-test` tag runs the release workflow without publishing.
+  The suffix is in the tag only, so `package.json` never holds a test version that could be published by mistake.
+
 ## Testing
 
 - Parity tests run a vendored, unchanged copy of the desktop's `analyze.js` (`test/desktop/`) on recorded and

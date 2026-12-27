@@ -1,5 +1,8 @@
 name: Release
 
+# A tag "v<version>" releases. A tag "v<version>-test" (or -test2, ...) is a dry run: the same checks, tests
+# and packaging, but nothing is published and no GitHub release is made.
+
 on:
   push:
     tags: ["v*"]
@@ -7,19 +10,29 @@ on:
 jobs:
   version:
     runs-on: ubuntu-latest
+    outputs:
+      dry_run: ${{ steps.tag.outputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
       - name: Tag matches package.json
+        id: tag
         run: |
           version="$(node -p 'require("./package.json").version')"
-          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+          if [ "$GITHUB_REF_NAME" = "v$version" ]; then
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF_NAME" =~ ^v${version//./\\.}-test[0-9]*$ ]]; then
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Dry run: nothing will be published"
+          else
+            echo "tag $GITHUB_REF_NAME does not match version $version"; exit 1
+          fi
 
   test:
     needs: version
     uses: ./.github/workflows/ci.yml
 
   publish:
-    needs: test
+    needs: [version, test]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -33,10 +46,24 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm pack
-      - run: npm publish opencode-context-map-*.tgz --access public --provenance
+      - name: Publish (dry run)
+        if: needs.version.outputs.dry_run == 'true'
+        run: npm publish ./opencode-context-map-*.tgz --access public --dry-run
+      - name: Keep the release files (dry run)
+        if: needs.version.outputs.dry_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dry-run
+          path: |
+            dist-offline/*.tar.gz
+            opencode-context-map-*.tgz
+      - name: Publish
+        if: needs.version.outputs.dry_run == 'false'
+        run: npm publish ./opencode-context-map-*.tgz --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: GitHub release
+        if: needs.version.outputs.dry_run == 'false'
         run: gh release create "$GITHUB_REF_NAME" --generate-notes dist-offline/*.tar.gz opencode-context-map-*.tgz
         env:
           GH_TOKEN: ${{ github.token }}
