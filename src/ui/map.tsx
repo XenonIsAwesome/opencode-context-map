@@ -54,9 +54,11 @@ function MapBlock(props: {
     const gapBottom = y + height < props.mapHeight && height > 2 ? 1 : 0
     const inner = width - gapLeft
     const name = (props.selected ? "◆ " : "") + (t.kind === "other" ? "Other" : t.item.short)
-    const tokens = `${props.estimated ? "~" : ""}${fmtTok(t.value)}`
-    const share = t.kind === "item" && t.item.share == null ? "" : fmtPct(t.value / Math.max(1, props.total))
-    const lines = blockLines(name, share, t.kind === "other" ? "" : tokens, inner, height - gapBottom)
+    // The layout may inflate "Other" to one cell, so its figures come from the categories in it.
+    const value = t.kind === "other" ? t.items.reduce((sum, row) => sum + row.tokens, 0) : t.value
+    const tokens = `${props.estimated ? "~" : ""}${fmtTok(value)}`
+    const share = t.kind === "item" && t.item.share == null ? "" : fmtPct(value / Math.max(1, props.total))
+    const lines = blockLines(name, share, tokens, inner, height - gapBottom)
     if (lines.length === 0 && props.selected) lines.push("◆")
     return Array.from({ length: height }, (_, row) => ({
       gap: gapLeft ? "▏" : "",
