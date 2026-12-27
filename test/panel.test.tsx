@@ -177,9 +177,9 @@ describe("mouse", () => {
   })
   test("the wheel scrolls content taller than the panel", async () => {
     const p = await mount({ height: 16 })
-    expect(await p.frame()).not.toContain("Setup & rules")
+    expect(await p.frame()).not.toContain("AGENTS.md (project)")
     for (let i = 0; i < 30; i++) await p.setup.mockMouse.scroll(10, 5, "down")
-    expect(await p.frame()).toContain("Setup & rules")
+    expect(await p.frame()).toContain("AGENTS.md (project)")
   })
   test("Other lists the grouped categories", async () => {
     const buckets = [
