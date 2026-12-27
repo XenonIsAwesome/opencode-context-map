@@ -17,19 +17,7 @@ Open it with `/context`, or **Context breakdown** in the command palette.
 This is a TUI-only plugin. It goes in the terminal client's `cli.json` (`~/.config/opencode/cli.json`), needs no
 server plugin, and works when OpenCode is attached to a remote server.
 
-### From npm
-
-The package is not on npm yet. Each [release](https://github.com/XenonIsAwesome/opencode-context-map/releases)
-has its tarball (`opencode-context-map-<version>.tgz`); until it is published, use the offline install below.
-Once it is:
-
-```json
-{
-  "plugins": ["opencode-context-map"]
-}
-```
-
-### Offline (air-gapped)
+The plugin is not on npm. Install it from a release; this also works on air-gapped machines.
 
 1. Download `opencode-context-map-offline-<version>.tar.gz` from the
    [releases](https://github.com/XenonIsAwesome/opencode-context-map/releases) and copy it to the machine.
@@ -113,14 +101,10 @@ The specification is in [docs/SPEC.md](docs/SPEC.md), choices made while buildin
 ## Releasing
 
 Set the version in `package.json` and push a matching `v*` tag (`v0.1.0` for version 0.1.0). This makes a
-GitHub release with the npm tarball and the offline bundle attached.
-
-Publishing to npm is off. To turn it on, add the `NPM_TOKEN` repository secret and set the repository variable
-`NPM_PUBLISH` to `true`; the next release is then published too.
+GitHub release with the npm tarball (`opencode-context-map-<version>.tgz`) and the offline bundle attached.
 
 To rehearse first, push the tag with `-test` appended (`v0.1.0-test`, `-test2`, ...). It runs the same checks,
-tests and packaging, then `npm publish --dry-run`: nothing is published, no GitHub release is made, and the
-files are attached to the workflow run. No secret is needed. It does not check that `NPM_TOKEN` works.
+tests and packaging, but makes no GitHub release: the files are attached to the workflow run.
 
 ## License
 

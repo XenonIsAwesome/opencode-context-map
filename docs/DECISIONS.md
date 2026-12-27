@@ -41,23 +41,21 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
 
 ## Packaging
 
-- The published package ships the compiled `dist/tui.js`; the offline bundle is that same file with a minimal
+- The npm package (the release tarball) ships the compiled `dist/tui.js`; the offline bundle is that same file with a minimal
   `package.json` and the license.
 - The OpenTUI and Solid peer dependencies are marked optional, so installing does not fetch what OpenCode
   already provides.
 - `.npmrc` sets `legacy-peer-deps` for development only, because `@opencode/plugin` lists GUI peers this
   project does not need.
 
-- **Release dry run** (added on request): a `v<version>-test` tag runs the release workflow without publishing.
-  The suffix is in the tag only, so `package.json` never holds a test version that could be published by mistake.
-
-- **npm publishing is off for now** (requested after the spec was written, which asks for publishing on a tag).
-  A release attaches the npm tarball and the offline bundle to the GitHub release. The publish step runs only
-  when the repository variable `NPM_PUBLISH` is `true`.
+- **No npm publishing** (requested after the spec was written, which asks for it). A release attaches the npm
+  tarball and the offline bundle to the GitHub release, and the package is installed from there.
+- **Release dry run** (added on request): a `v<version>-test` tag runs the release workflow without making a
+  GitHub release.
 
 ## Testing
 
 - Parity tests run a vendored, unchanged copy of the desktop's `analyze.js` (`test/desktop/`) on recorded and
   constructed responses.
 - The npm install is tested through a one-package local registry serving the `npm pack` output, so
-  `"plugins": ["opencode-context-map"]` is exercised before anything is published.
+  `"plugins": ["opencode-context-map"]` is exercised although the package is not on npm.
