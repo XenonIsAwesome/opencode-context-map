@@ -50,8 +50,8 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
 
 - **No npm publishing** (requested after the spec was written, which asks for it). A release attaches the npm
   tarball and the offline bundle to the GitHub release, and the package is installed from there.
-- **Release dry run** (added on request): a `v<version>-test` tag runs the release workflow without making a
-  GitHub release.
+- **Pre-releases** (added on request): `v<version>-test` and `v<version>-rc` tags, optionally numbered, make a
+  GitHub pre-release. `package.json` keeps the plain version.
 
 ## Testing
 

@@ -103,8 +103,9 @@ The specification is in [docs/SPEC.md](docs/SPEC.md), choices made while buildin
 Set the version in `package.json` and push a matching `v*` tag (`v0.1.0` for version 0.1.0). This makes a
 GitHub release with the npm tarball (`opencode-context-map-<version>.tgz`) and the offline bundle attached.
 
-To rehearse first, push the tag with `-test` appended (`v0.1.0-test`, `-test2`, ...). It runs the same checks,
-tests and packaging, but makes no GitHub release: the files are attached to the workflow run.
+For a pre-release, append `-test` or `-rc` to the tag, optionally numbered (`v0.1.0-rc1`, `v0.1.0-rc.2`).
+It runs the same checks and attaches the same files, and GitHub marks the release as a pre-release. The version
+in `package.json` and the file names stay without the suffix.
 
 ## License
 

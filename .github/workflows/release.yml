@@ -1,8 +1,7 @@
 name: Release
 
-# A tag "v<version>" makes a GitHub release with the npm tarball and the offline bundle. A tag "v<version>-test"
-# (or -test2, ...) is a dry run: the same checks, tests and packaging, but the files are only attached to the
-# workflow run.
+# A tag "v<version>" makes a GitHub release with the npm tarball and the offline bundle. A tag
+# "v<version>-test" or "v<version>-rc" (optionally numbered: -rc1, -rc.2) makes the same as a pre-release.
 
 on:
   push:
@@ -12,7 +11,7 @@ jobs:
   version:
     runs-on: ubuntu-latest
     outputs:
-      dry_run: ${{ steps.tag.outputs.dry_run }}
+      prerelease: ${{ steps.tag.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v4
       - name: Tag matches package.json
@@ -20,10 +19,9 @@ jobs:
         run: |
           version="$(node -p 'require("./package.json").version')"
           if [ "$GITHUB_REF_NAME" = "v$version" ]; then
-            echo "dry_run=false" >> "$GITHUB_OUTPUT"
-          elif [[ "$GITHUB_REF_NAME" =~ ^v${version//./\\.}-test[0-9]*$ ]]; then
-            echo "dry_run=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Dry run: no GitHub release will be made"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF_NAME" =~ ^v${version//./\\.}-(test|rc)(\.?[0-9]+)?$ ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
           else
             echo "tag $GITHUB_REF_NAME does not match version $version"; exit 1
           fi
@@ -46,16 +44,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm pack
-      - name: Keep the release files (dry run)
-        if: needs.version.outputs.dry_run == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-dry-run
-          path: |
-            dist-offline/*.tar.gz
-            opencode-context-map-*.tgz
       - name: GitHub release
-        if: needs.version.outputs.dry_run == 'false'
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes dist-offline/*.tar.gz opencode-context-map-*.tgz
+        run: |
+          gh release create "$GITHUB_REF_NAME" --generate-notes --prerelease="$PRERELEASE" \
+            dist-offline/*.tar.gz opencode-context-map-*.tgz
         env:
+          PRERELEASE: ${{ needs.version.outputs.prerelease }}
           GH_TOKEN: ${{ github.token }}
