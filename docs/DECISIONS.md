@@ -16,6 +16,9 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
 
 - **Strip captions** show each step's prompt size for the first and last step, as the desktop does, also in
   Added mode (where the columns show what each step added). The peak in Added mode ignores the first step.
+- **Added mode is scaled to the largest step after the first**, and the first column (the whole baseline
+  prompt) is clipped to full height, as on the desktop (requested; the spec says "scaled to the largest
+  value", which left later steps as slivers).
   Cache mode shows percentages.
 - **The header bar** is empty when the estimates cannot be reconciled with the measured size, as on the desktop.
 - **A server without the endpoint** is recognised by a route that answers without JSON (404) or with 501. The

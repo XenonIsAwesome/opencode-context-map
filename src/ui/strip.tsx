@@ -2,7 +2,7 @@
 import type { ResolvedTheme } from "@opencode/theme/tui"
 import { For, Show, createMemo } from "solid-js"
 import { type Step, fmtPct, fmtTok } from "../data/analyze"
-import { type Column, MODES, type Mode, barGlyph, columnUnits, stripColumns, stripWindow } from "../layout/strip"
+import { type Column, MODES, type Mode, barGlyph, columnUnits, stripColumns, stripScale, stripWindow } from "../layout/strip"
 import { textWidth } from "../layout/text"
 import { categoryColor } from "./colors"
 import { BOLD, UNDERLINE, leftClick } from "./parts"
@@ -42,7 +42,7 @@ export function Strip(props: {
     const { start, end } = stripWindow(columns().length, props.width, props.offset)
     return { columns: columns().slice(start, end), older: start, newer: columns().length - end }
   })
-  const max = createMemo(() => (props.mode === "cache" ? 1 : Math.max(1, ...columns().map((c) => c.value))))
+  const max = createMemo(() => stripScale(columns(), props.mode))
   const color = (column: Column) => {
     if (column.miss) return props.theme.text.feedback.warning.base
     if (column.category) return categoryColor(props.theme, props.themeMode, column.category)

@@ -28,6 +28,16 @@ export function stripColumns(steps: readonly Step[], mode: Mode): Column[] {
   })
 }
 
+/**
+ * The value that fills the strip's full height. In Added mode that is the largest addition after the first
+ * step, as on the desktop: the baseline prompt would flatten everything else, so its column is clipped.
+ */
+export function stripScale(columns: readonly Column[], mode: Mode) {
+  if (mode === "cache") return 1
+  const rest = mode === "added" ? Math.max(0, ...columns.slice(1).map((c) => c.value)) : 0
+  return rest || Math.max(1, ...columns.map((c) => c.value))
+}
+
 /** Height of a column in eighths of a row. Anything above zero stays visible. */
 export function barUnits(value: number, max: number, rows: number) {
   if (value <= 0 || max <= 0) return 0
