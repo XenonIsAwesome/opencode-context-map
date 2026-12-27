@@ -22,7 +22,8 @@ describe("number handling", () => {
     expect(model({ window: { measured: 500, limit: 10000 } }).sections[0]!.rows[0]!.share).toBeNull()
     expect(model({ window: { measured: 800, limit: 10000 } }).warning).toContain("scaled down")
     const under = model({ window: { measured: 2000, limit: 10000 } })
-    expect(under.sections.at(-1)!.rows.at(-1)!.id).toBe("unattributed")
+    expect(under.unattributed?.id).toBe("unattributed")
+    expect(under.sections.flatMap((s) => s.rows.map((r) => r.id))).not.toContain("unattributed")
     expect(under.blocks.map((b) => b.id)).toContain("unattributed")
   })
 

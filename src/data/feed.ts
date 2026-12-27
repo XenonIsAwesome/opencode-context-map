@@ -52,7 +52,18 @@ const REFRESH_EVENTS = new Set([
   "session.usage.updated",
 ])
 
-/** A missing route answers without a JSON body (404) or with 501, which the client reports as below. */
+/** Not a session id, so a server that has the route refuses it with a JSON error without looking anything up. */
+export const PROBE_SESSION = "context-map-probe"
+
+const isNonJson = (error: unknown) => {
+  const e = error as { name?: string; reason?: string } | undefined
+  return e?.name === "ClientError" && e.reason === "UnsupportedContentType"
+}
+
+/**
+ * A missing route answers without a JSON body (404) or with 501, which the client reports as below. A
+ * non-JSON reply alone does not prove that, so the feed confirms it with a probe.
+ */
 export function classifyError(error: unknown, hadData: boolean): NonNullable<FeedState["error"]> {
   const e = error as { name?: string; reason?: string; message?: string; cause?: { status?: number } } | undefined
   const status = e?.cause?.status
@@ -87,6 +98,16 @@ export function createFeed(options: FeedOptions) {
     for (const watcher of entry.watchers) watcher(state)
   }
 
+  /** The client hides the status of a non-JSON reply, so ask the route something it answers in JSON. */
+  async function routeAnswers() {
+    try {
+      await options.fetch(PROBE_SESSION)
+      return true
+    } catch (error) {
+      return !classifyError(error, false).unsupported
+    }
+  }
+
   async function run(sessionID: string, entry: Entry) {
     entry.inFlight = true
     entry.pending = false
@@ -96,8 +117,10 @@ export function createFeed(options: FeedOptions) {
       // Nobody is showing this session any more: the response is discarded.
       if (entry.watchers.size > 0) publish(entry, { data, loading: false })
     } catch (error) {
-      if (entry.watchers.size > 0)
-        publish(entry, { data: entry.state.data, loading: false, error: classifyError(error, !!entry.state.data) })
+      let failure = classifyError(error, !!entry.state.data)
+      if (failure.unsupported && isNonJson(error) && (await routeAnswers()))
+        failure = { unsupported: false, message: (error as Error).message ?? String(error) }
+      if (entry.watchers.size > 0) publish(entry, { data: entry.state.data, loading: false, error: failure })
     } finally {
       entry.inFlight = false
       if (entry.pending && entry.watchers.size > 0) request(sessionID, entry)

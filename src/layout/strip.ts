@@ -12,6 +12,8 @@ export interface Column {
   category?: string
   /** A cache miss (Cache mode only). */
   miss?: boolean
+  /** Drawn at least one eighth high even when the value is zero, so the step stays visible. */
+  stub?: boolean
 }
 
 export function stripColumns(steps: readonly Step[], mode: Mode): Column[] {
@@ -22,7 +24,7 @@ export function stripColumns(steps: readonly Step[], mode: Mode): Column[] {
       return { step, value: Math.max(0, first ? step.prompt : step.delta), category: first ? "baseline" : step.primary }
     if (mode === "total") return { step, value: step.prompt }
     const ratio = step.prompt > 0 ? Math.max(0, Math.min(1, step.cacheRead / step.prompt)) : 0
-    return { step, value: ratio, miss: !first && ratio < 0.5 }
+    return { step, value: ratio, miss: !first && ratio < 0.5, stub: true }
   })
 }
 
@@ -30,6 +32,10 @@ export function stripColumns(steps: readonly Step[], mode: Mode): Column[] {
 export function barUnits(value: number, max: number, rows: number) {
   if (value <= 0 || max <= 0) return 0
   return Math.max(1, Math.min(rows * 8, Math.round((value / max) * rows * 8)))
+}
+
+export function columnUnits(column: Column, max: number, rows: number) {
+  return Math.max(column.stub ? 1 : 0, barUnits(column.value, max, rows))
 }
 
 /** Glyph of one column in one row, counting rows from the top. */

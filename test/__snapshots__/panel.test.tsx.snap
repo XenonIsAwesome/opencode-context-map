@@ -24,8 +24,8 @@ exports[`panel at several widths 30 columns 1`] = `
   ■ Skills        202    2%   
   ■ Global AGE…    31  0.3%   
   ■ Project AG…    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━  
   ■ Unattribut…  4.6k   47%   
-                              
                               
                               
                               
@@ -91,8 +91,8 @@ exports[`panel at several widths 40 columns 1`] = `
   ■ Skills                  202    2%   
   ■ AGENTS.md (global)       31  0.3%   
   ■ AGENTS.md (project)      29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
   ■ Unattributed           4.6k   47%   
-                                        
                                         
                                         
                                         
@@ -143,8 +143,8 @@ exports[`panel at several widths 60 columns 1`] = `
   ■ Skills                           ────────   202    2%   
   ■ AGENTS.md (global)               ────────    31  0.3%   
   ■ AGENTS.md (project)              ────────    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
   ■ Unattributed                     ━━━━────  4.6k   47%   
-                                                            
                                                             
                                                             
                                                             
@@ -195,8 +195,8 @@ exports[`panel at several widths 100 columns 1`] = `
   ■ Skills                                                                   ────────   202    2%   
   ■ AGENTS.md (global)                                                       ────────    31  0.3%   
   ■ AGENTS.md (project)                                                      ────────    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
   ■ Unattributed                                                             ━━━━────  4.6k   47%   
-                                                                                                    
                                                                                                     
                                                                                                     
                                                                                                     
@@ -247,8 +247,8 @@ exports[`panel at several widths 160 columns 1`] = `
   ■ Skills                                                                                                                               ────────   202    2%   
   ■ AGENTS.md (global)                                                                                                                   ────────    31  0.3%   
   ■ AGENTS.md (project)                                                                                                                  ────────    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
   ■ Unattributed                                                                                                                         ━━━━────  4.6k   47%   
-                                                                                                                                                                
                                                                                                                                                                 
                                                                                                                                                                 
                                                                                                                                                                 

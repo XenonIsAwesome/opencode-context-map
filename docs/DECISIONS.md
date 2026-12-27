@@ -19,8 +19,14 @@ OpenCode 2.5.1, 2.6.0 and 2.6.7, against source commit `596e7271`.
   Cache mode shows percentages.
 - **The header bar** is empty when the estimates cannot be reconciled with the measured size, as on the desktop.
 - **A server without the endpoint** is recognised by a route that answers without JSON (404) or with 501. The
-  client hides the status of non-JSON replies, so once data has been shown, such a reply counts as an ordinary
-  error (the last data is kept, marked stale).
+  client hides the status of non-JSON replies (a 500 with an empty body looks the same as a 404), so the plugin
+  confirms with one probe: it asks for a session id that is not one. A server with the route refuses that with a
+  JSON error; then the first failure is shown as an ordinary error. Once data has been shown, a non-JSON reply
+  is always an ordinary error (the last data is kept, marked stale).
+- **Unattributed** gets a list row whenever it gets a map block (1.5% of used context), where the desktop also
+  asks for 400 tokens for the row, so that every block can be opened by keyboard. It sits below a divider, outside
+  the section totals.
+- **Cache mode** draws a one-eighth stub for a step with no cache hit, so that the worst miss stays visible.
 
 ## Layout and colour
 

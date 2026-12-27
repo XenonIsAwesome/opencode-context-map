@@ -25,6 +25,8 @@ export interface Model {
   estimated: boolean
   used: number
   sections: Section[]
+  /** Measured tokens that no category explains; listed after the sections, outside their totals. */
+  unattributed?: Row
   /** Blocks of the map. */
   blocks: Row[]
   /** Segments of the header bar, and what its full width stands for. */
@@ -62,15 +64,17 @@ export function deriveModel(snap: Snapshot): Model {
     }
   })
 
-  const unattributed = (): Row => ({
-    id: UNATTRIBUTED,
-    label: "Unattributed",
-    short: "Unattributed",
-    tokens: snap.unattributedTok,
-    share: snap.unattributedTok / denom,
-  })
-  const showUnattributedRow =
-    snap.reconcile.kind === "under" && snap.unattributedTok >= Math.max(400, denom * 0.015)
+  // One rule for the list row and the map block, so that every block can be reached by keyboard.
+  const unattributed: Row | undefined =
+    snap.unattributedTok > 0 && snap.unattributedTok / denom >= 0.015
+      ? {
+          id: UNATTRIBUTED,
+          label: "Unattributed",
+          short: "Unattributed",
+          tokens: snap.unattributedTok,
+          share: snap.unattributedTok / denom,
+        }
+      : undefined
 
   const sections = (["session", "setup"] as const).flatMap((id): Section[] => {
     const own = rows.filter((row) => sectionOf(row.id) === id)
@@ -84,11 +88,9 @@ export function deriveModel(snap: Snapshot): Model {
       },
     ]
   })
-  // As on the desktop, unattributed tokens close the list, outside the section totals.
-  if (showUnattributedRow) sections.at(-1)?.rows.push(unattributed())
 
   const blocks = rows.filter((row) => row.tokens > 0)
-  if (snap.unattributedTok > 0 && snap.unattributedTok / denom >= 0.015) blocks.push(unattributed())
+  if (unattributed) blocks.push(unattributed)
 
   const railTotal = Math.max(1, snap.limit && snap.limit > 0 ? Math.max(snap.limit, used) : used)
   const rail = snap.buckets
@@ -112,6 +114,7 @@ export function deriveModel(snap: Snapshot): Model {
     estimated,
     used,
     sections,
+    unattributed,
     blocks,
     rail,
     railTotal,

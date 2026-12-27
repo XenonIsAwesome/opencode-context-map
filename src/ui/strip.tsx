@@ -2,7 +2,7 @@
 import type { ResolvedTheme } from "@opencode/theme/tui"
 import { For, Show, createMemo } from "solid-js"
 import { type Step, fmtPct, fmtTok } from "../data/analyze"
-import { type Column, MODES, type Mode, barGlyph, barUnits, stripColumns, stripWindow } from "../layout/strip"
+import { type Column, MODES, type Mode, barGlyph, columnUnits, stripColumns, stripWindow } from "../layout/strip"
 import { textWidth } from "../layout/text"
 import { categoryColor } from "./colors"
 import { BOLD, UNDERLINE, leftClick } from "./parts"
@@ -92,7 +92,7 @@ export function Strip(props: {
                 <For each={visible().columns}>
                   {(column) => (
                     <span style={{ fg: color(column) }}>
-                      {barGlyph(barUnits(column.value, max(), ROWS), row, ROWS)}
+                      {barGlyph(columnUnits(column, max(), ROWS), row, ROWS)}
                     </span>
                   )}
                 </For>

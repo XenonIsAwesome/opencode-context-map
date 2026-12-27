@@ -217,6 +217,13 @@ describe("refresh and failures", () => {
     expect(text).toContain("999 tokens")
     expect(await p.press("escape")).toContain("▸■ Shell")
   })
+  test("a small unattributed share can be reached and opened by keyboard", async () => {
+    const p = await mount({ data: usage({ window: { measured: 1200, limit: 10000 } }) })
+    expect(await p.frame()).toContain("━━━")
+    for (let i = 0; i < 10; i++) await p.press("down")
+    expect(await p.frame()).toContain("▸■ Unattributed")
+    expect(await p.press("return")).toContain("‹ Back Unattributed")
+  })
   test("server without the endpoint", async () => {
     const p = await mount({ fail: { name: "ClientError", reason: "UnsupportedContentType" } })
     expect((await p.frame()).replace(/\s+/g, " ")).toContain("This OpenCode server has no context usage API. Version 2.5.1 or later is needed.")

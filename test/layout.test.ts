@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { mapRows } from "../src/layout/sizing"
-import { barGlyph, barUnits, stripColumns, stripWindow } from "../src/layout/strip"
+import { barGlyph, barUnits, columnUnits, stripColumns, stripWindow } from "../src/layout/strip"
 import { proportions, textWidth, truncate, truncateLabel } from "../src/layout/text"
 import { type Block, type Tile, squarify, treemap } from "../src/layout/treemap"
 import { blockLines } from "../src/ui/map"
@@ -83,6 +83,9 @@ describe("strip", () => {
     expect(stripColumns(steps, "added").map((c) => [c.value, c.category])).toEqual([[6000, "baseline"], [1400, "files"], [0, "shell"]])
     expect(stripColumns(steps, "total").map((c) => c.value)).toEqual([6000, 7400, 7000])
     expect(stripColumns(steps, "cache").map((c) => [c.value, c.miss])).toEqual([[0, false], [0.6, false], [0.1, true]])
+    // A 0% step still shows as a stub in Cache mode; a step that added nothing stays blank in Added mode.
+    expect(columnUnits(stripColumns(steps, "cache")[0]!, 1, 3)).toBe(1)
+    expect(columnUnits(stripColumns(steps, "added")[2]!, 6000, 3)).toBe(0)
   })
   test("captions match the desktop's", () => {
     expect(stripCaption(stripColumns(steps, "added"), "added")).toEqual(["#1 · 6.0k", "peak +1.4k", "#3 · 7.0k"])

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { UNSUPPORTED_MESSAGE, type FeedState, type ServerEvent, classifyError, createFeed } from "../src/data/feed"
+import { PROBE_SESSION, UNSUPPORTED_MESSAGE, type FeedState, type ServerEvent, classifyError, createFeed } from "../src/data/feed"
 import { createFollower } from "../src/data/follow"
 
 function harness(respond: (n: number) => Promise<unknown> = async () => ({ buckets: [] })) {
@@ -86,6 +86,39 @@ describe("feed", () => {
     expect(classifyError({ name: "SessionNotFoundError", message: "gone" }, false)).toEqual({ unsupported: false, message: "gone" })
     expect(classifyError(clientError("UnexpectedStatus", 502), false).unsupported).toBe(false)
     expect(classifyError(clientError("UnsupportedContentType"), true).unsupported).toBe(false)
+  })
+})
+
+describe("non-JSON replies", () => {
+  const nonJson = { name: "ClientError", reason: "UnsupportedContentType", message: "UnsupportedContentType" }
+  const run = async (probe: () => Promise<unknown>) => {
+    const calls: string[] = []
+    const feed = createFeed({
+      fetch: async (sessionID) => {
+        calls.push(sessionID)
+        if (sessionID === PROBE_SESSION) return probe()
+        throw nonJson
+      },
+      listen: () => () => {},
+    })
+    let state: FeedState | undefined
+    feed.watch("a", (s) => (state = s))
+    await wait(20)
+    return { error: state!.error, calls }
+  }
+
+  test("mean a missing endpoint when the probe gets no JSON either", async () => {
+    const result = await run(async () => {
+      throw nonJson
+    })
+    expect(result.error).toEqual({ unsupported: true, message: UNSUPPORTED_MESSAGE })
+    expect(result.calls).toEqual(["a", PROBE_SESSION])
+  })
+  test("are an ordinary failure when the route answers the probe", async () => {
+    const result = await run(async () => {
+      throw { name: "InvalidRequestError", message: 'Expected a string starting with "ses"' }
+    })
+    expect(result.error).toEqual({ unsupported: false, message: "UnsupportedContentType" })
   })
 })
 

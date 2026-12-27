@@ -80,7 +80,12 @@ export function ContextPanel(props: PanelProps) {
     const other = layoutMap(value, width(), rows()).find((block) => block.item.kind === "other")?.item
     return other?.kind === "other" ? [...other.items].sort((a, b) => b.tokens - a.tokens) : []
   })
-  const listRows = () => shown()?.sections.flatMap((section) => section.rows) ?? []
+  const listRows = () => {
+    const value = shown()
+    if (!value) return []
+    const own = value.sections.flatMap((section) => section.rows)
+    return value.unattributed ? [...own, value.unattributed] : own
+  }
   const frame = () => view.frame()
   const rowByID = (id: string): Row | undefined =>
     listRows().find((row) => row.id === id) ?? shown()?.blocks.find((row) => row.id === id)
@@ -255,6 +260,16 @@ export function ContextPanel(props: PanelProps) {
               )
             }}
           </For>
+          <Show when={value().unattributed}>
+            {(row) => (
+              <box flexShrink={0}>
+                <text fg={theme().text.faint} wrapMode="none" selectable={false}>
+                  {"━".repeat(width())}
+                </text>
+                {categoryRow(row)}
+              </box>
+            )}
+          </Show>
           <Show when={value().mediaNote}>
             <text fg={theme().text.muted}>{value().mediaNote}</text>
           </Show>
