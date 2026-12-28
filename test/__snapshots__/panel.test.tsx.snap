@@ -1,0 +1,261 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`panel at several widths 30 columns 1`] = `
+" 31% · 9.8k / 32k · Cache hit 
+ 47.29%                       
+ ████████──────┃────────────  
+                              
+ Added over time              
+ Added Total Cache            
+ ██                           
+ ██ ▂                         
+ ██▄█                         
+ #1 · 7.5k peak +1.4k #4 · 9. 
+ 8k                           
+                              
+ Session                2.3k  
+ ▸■ Files        1.4k   15%   
+  ■ Shell         607    6%   
+  ■ Messages      262    3%   
+                              
+ Setup & rules          2.9k  
+  ■ Catalog      2.3k   24%   
+  ■ System        345    4%   
+  ■ Skills        202    2%   
+  ■ Global AGE…    31  0.3%   
+  ■ Project AG…    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+  ■ Unattribut…  4.6k   47%   
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+ ↑↓ ⏎ esc m f r               
+"
+`;
+
+exports[`panel at several widths 40 columns 1`] = `
+" 31% · 9.8k / 32k · Cache hit 47.29%    
+ ███████████────────┃─────────────────  
+                                        
+ Context used                           
+ Unattributed     ▏Catalog              
+ 47% · 4.6k       ▏24% · 2.3k           
+                  ▏                     
+                  ▏                     
+                  ▏                     
+                  ▏                     
+                  ▏▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁  
+                  ▏◆ Files  ▏Shell      
+                  ▏15%      ▏6% · 607   
+                  ▏1.4k     ▏           
+                  ▏         ▏▁▁▁▁▁▁▁▁▁  
+                  ▏         ▏System▏    
+                  ▏         ▏4%    ▏    
+                  ▏         ▏▁▁▁▁▁▁▏    
+                  ▏         ▏Messa…▏▁▁  
+                  ▏         ▏3%    ▏ ▏  
+                                        
+ Added over time      Added Total Cache 
+ ██                                     
+ ██ ▂                                   
+ ██▄█                                   
+ #1 · 7.5k    peak +1.4k    #4 · 9.8k   
+                                        
+ Session                          2.3k  
+ ▸■ Files                  1.4k   15%   
+  ■ Shell                   607    6%   
+  ■ Messages                262    3%   
+                                        
+ Setup & rules                    2.9k  
+  ■ Tool catalog           2.3k   24%   
+  ■ System                  345    4%   
+  ■ Skills                  202    2%   
+  ■ AGENTS.md (global)       31  0.3%   
+  ■ AGENTS.md (project)      29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+  ■ Unattributed           4.6k   47%   
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+ ↑↓ ⏎ esc m f r                         
+"
+`;
+
+exports[`panel at several widths 60 columns 1`] = `
+" 31% · 9.8k / 32k · Cache hit 47.29%                        
+ █████████████████────────────┃───────────────────────────  
+                                                            
+ Context used                                               
+ Unattributed               ▏Catalog           ▏◆ Files     
+ 47% · 4.6k                 ▏24% · 2.3k        ▏15% · 1.4k  
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏                  ▏            
+                            ▏▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▏▁▁▁▁▁▁▁▁▁▁  
+                            ▏Shell      ▏System▏Mess…▏Ski…  
+                            ▏6% · 607   ▏4%    ▏3%   ▏2%    
+                            ▏           ▏345   ▏262  ▏202   
+                            ▏           ▏      ▏     ▏▁▁▁▁  
+                            ▏           ▏      ▏     ▏  ▏   
+                                                            
+ Added over time                          Added Total Cache 
+ ██                                                         
+ ██ ▂                                                       
+ ██▄█                                                       
+ #1 · 7.5k              peak +1.4k              #4 · 9.8k   
+                                                            
+ Session                                              2.3k  
+ ▸■ Files                            ━───────  1.4k   15%   
+  ■ Shell                            ────────   607    6%   
+  ■ Messages                         ────────   262    3%   
+                                                            
+ Setup & rules                                        2.9k  
+  ■ Tool catalog                     ━━──────  2.3k   24%   
+  ■ System                           ────────   345    4%   
+  ■ Skills                           ────────   202    2%   
+  ■ AGENTS.md (global)               ────────    31  0.3%   
+  ■ AGENTS.md (project)              ────────    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+  ■ Unattributed                     ━━━━────  4.6k   47%   
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+ ↑↓ ⏎ esc m f r                                             
+"
+`;
+
+exports[`panel at several widths 100 columns 1`] = `
+" 31% · 9.8k / 32k · Cache hit 47.29%                                                                
+ ██████████████████████████████───────────────────┃───────────────────────────────────────────────  
+                                                                                                    
+ Context used                                                                                       
+ Unattributed                                 ▏Catalog               ▏◆ Files                       
+ 47% · 4.6k                                   ▏24% · 2.3k            ▏15% · 1.4k                    
+                                              ▏                      ▏                              
+                                              ▏                      ▏                              
+                                              ▏                      ▏                              
+                                              ▏                      ▏                              
+                                              ▏                      ▏                              
+                                              ▏                      ▏▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁  
+                                              ▏                      ▏Shell      ▏System     ▏Ski…  
+                                              ▏                      ▏6% · 607   ▏4% · 345   ▏2%    
+                                              ▏                      ▏           ▏           ▏202   
+                                              ▏                      ▏           ▏           ▏      
+                                              ▏                      ▏           ▏▁▁▁▁▁▁▁▁▁▁▁▏      
+                                              ▏                      ▏           ▏Messages   ▏▁▁▁▁  
+                                              ▏                      ▏           ▏3% · 262   ▏  ▏   
+                                              ▏                      ▏           ▏           ▏  ▏   
+                                                                                                    
+ Added over time                                                                  Added Total Cache 
+ ██                                                                                                 
+ ██ ▂                                                                                               
+ ██▄█                                                                                               
+ #1 · 7.5k                                  peak +1.4k                                  #4 · 9.8k   
+                                                                                                    
+ Session                                                                                      2.3k  
+ ▸■ Files                                                                    ━───────  1.4k   15%   
+  ■ Shell                                                                    ────────   607    6%   
+  ■ Messages                                                                 ────────   262    3%   
+                                                                                                    
+ Setup & rules                                                                                2.9k  
+  ■ Tool catalog                                                             ━━──────  2.3k   24%   
+  ■ System                                                                   ────────   345    4%   
+  ■ Skills                                                                   ────────   202    2%   
+  ■ AGENTS.md (global)                                                       ────────    31  0.3%   
+  ■ AGENTS.md (project)                                                      ────────    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+  ■ Unattributed                                                             ━━━━────  4.6k   47%   
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+ ↑↓ select · ⏎ open · esc close · m mode · f full · r refresh                                       
+"
+`;
+
+exports[`panel at several widths 160 columns 1`] = `
+" 31% · 9.8k / 32k · Cache hit 47.29%                                                                                                                            
+ ████████████████████████████████████████████████───────────────────────────────┃─────────────────────────────────────────────────────────────────────────────  
+                                                                                                                                                                
+ Context used                                                                                                                                                   
+ Unattributed                                                             ▏Catalog                             ▏◆ Files               ▏Shell                    
+ 47% · 4.6k                                                               ▏24% · 2.3k                          ▏15% · 1.4k            ▏6% · 607                 
+                                                                          ▏                                    ▏                      ▏                         
+                                                                          ▏                                    ▏                      ▏                         
+                                                                          ▏                                    ▏                      ▏                         
+                                                                          ▏                                    ▏                      ▏                         
+                                                                          ▏                                    ▏                      ▏▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁  
+                                                                          ▏                                    ▏                      ▏System   ▏Messages       
+                                                                          ▏                                    ▏                      ▏4% · 345 ▏3% · 262       
+                                                                          ▏                                    ▏                      ▏         ▏               
+                                                                          ▏                                    ▏                      ▏         ▏               
+                                                                          ▏                                    ▏                      ▏         ▏▁▁▁▁▁▁▁▁▁▁▁▁▁  
+                                                                          ▏                                    ▏                      ▏         ▏Skills    ▏    
+                                                                          ▏                                    ▏                      ▏         ▏2% · 202  ▏    
+                                                                          ▏                                    ▏                      ▏         ▏          ▏    
+                                                                          ▏                                    ▏                      ▏         ▏          ▏    
+                                                                                                                                                                
+ Added over time                                                                                                                              Added Total Cache 
+ ██                                                                                                                                                             
+ ██ ▂                                                                                                                                                           
+ ██▄█                                                                                                                                                           
+ #1 · 7.5k                                                                peak +1.4k                                                                #4 · 9.8k   
+                                                                                                                                                                
+ Session                                                                                                                                                  2.3k  
+ ▸■ Files                                                                                                                                ━───────  1.4k   15%   
+  ■ Shell                                                                                                                                ────────   607    6%   
+  ■ Messages                                                                                                                             ────────   262    3%   
+                                                                                                                                                                
+ Setup & rules                                                                                                                                            2.9k  
+  ■ Tool catalog                                                                                                                         ━━──────  2.3k   24%   
+  ■ System                                                                                                                               ────────   345    4%   
+  ■ Skills                                                                                                                               ────────   202    2%   
+  ■ AGENTS.md (global)                                                                                                                   ────────    31  0.3%   
+  ■ AGENTS.md (project)                                                                                                                  ────────    29  0.3%   
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+  ■ Unattributed                                                                                                                         ━━━━────  4.6k   47%   
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+                                                                                                                                                                
+ ↑↓ select · ⏎ open · esc close · m mode · f full · r refresh                                                                                                   
+"
+`;

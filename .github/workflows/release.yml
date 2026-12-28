@@ -1,0 +1,49 @@
+name: Release
+
+# A tag "v<version>" makes a GitHub release with the npm tarball and the offline bundle. A tag
+# "v<version>-test" or "v<version>-rc" (optionally numbered: -rc1, -rc.2) makes the same as a pre-release.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches package.json
+        id: tag
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" = "v$version" ]; then
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF_NAME" =~ ^v${version//./\\.}-(test|rc)(\.?[0-9]+)?$ ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag $GITHUB_REF_NAME does not match version $version"; exit 1
+          fi
+
+  release:
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.5 }
+      - run: npm ci
+      - run: npm run build
+      - run: npm pack
+      - name: GitHub release
+        run: |
+          gh release create "$GITHUB_REF_NAME" --generate-notes --prerelease="$PRERELEASE" \
+            dist-offline/*.tar.gz opencode-context-map-*.tgz
+        env:
+          PRERELEASE: ${{ needs.version.outputs.prerelease }}
+          GH_TOKEN: ${{ github.token }}
